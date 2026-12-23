@@ -3,6 +3,7 @@ import {renderMiniatures} from './miniatures.js';
 import {notifyLoadError} from './notifications.js';
 import {setupSorting} from './sorting.js';
 import './upload-form.js';
+import './functions.js';
 
 async function start() {
   try {

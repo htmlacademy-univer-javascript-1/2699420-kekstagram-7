@@ -7,15 +7,23 @@ const ACTIVE_CLASS = 'img-filters__button--active';
 const filtersBlock = document.querySelector('.img-filters');
 const filtersForm = filtersBlock.querySelector('.img-filters__form');
 
+function getRandomPictures(pictures) {
+  const shuffledPictures = [...pictures];
+  const limit = Math.min(RANDOM_LIMIT, shuffledPictures.length);
+
+  for (let i = 0; i < limit; i++) {
+    const j = i + Math.floor(Math.random() * (shuffledPictures.length - i));
+    [shuffledPictures[i], shuffledPictures[j]] = [shuffledPictures[j], shuffledPictures[i]];
+  }
+
+  return shuffledPictures.slice(0, limit);
+}
+
 const sorters = {
   'filter-default': (pictures) => pictures,
-  'filter-random': (pictures) => pictures
-    .map((picture) => ({picture, order: Math.random()}))
-    .sort((first, second) => first.order - second.order)
-    .slice(0, RANDOM_LIMIT)
-    .map((item) => item.picture),
+  'filter-random': getRandomPictures,
   'filter-discussed': (pictures) => [...pictures]
-    .sort((first, second) => second.comments.length - first.comments.length),
+    .sort((firstPicture, secondPicture) => secondPicture.comments.length - firstPicture.comments.length),
 };
 
 function setupSorting(pictures, render) {

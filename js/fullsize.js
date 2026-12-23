@@ -1,15 +1,15 @@
 const AVATAR_SIZE = 35;
 const COMMENTS_STEP = 5;
 
-const fullsize = document.querySelector('.big-picture');
-const fullsizeImage = fullsize.querySelector('.big-picture__img img');
-const fullsizeLikes = fullsize.querySelector('.likes-count');
-const fullsizeCommentsTotal = fullsize.querySelector('.comments-count');
-const fullsizeCaption = fullsize.querySelector('.social__caption');
-const commentsList = fullsize.querySelector('.social__comments');
-const commentsShown = fullsize.querySelector('.social__comment-shown-count');
-const commentsLoader = fullsize.querySelector('.comments-loader');
-const closeButton = fullsize.querySelector('#picture-cancel');
+const bigPicture = document.querySelector('.big-picture');
+const fullsizeImage = bigPicture.querySelector('.big-picture__img img');
+const fullsizeLikes = bigPicture.querySelector('.likes-count');
+const fullsizeCommentsTotal = bigPicture.querySelector('.comments-count');
+const fullsizeCaption = bigPicture.querySelector('.social__caption');
+const commentsList = bigPicture.querySelector('.social__comments');
+const shownCommentsCount = bigPicture.querySelector('.social__comment-shown-count');
+const commentsLoader = bigPicture.querySelector('.comments-loader');
+const closeButton = bigPicture.querySelector('#picture-cancel');
 
 let pictureComments = [];
 let visibleCount = 0;
@@ -37,7 +37,7 @@ function fillComments() {
 
   commentsList.innerHTML = '';
   visibleComments.forEach((comment) => commentsList.appendChild(buildComment(comment)));
-  commentsShown.textContent = visibleComments.length;
+  shownCommentsCount.textContent = visibleComments.length;
 
   if (visibleComments.length === pictureComments.length) {
     commentsLoader.classList.add('hidden');
@@ -59,13 +59,14 @@ function onEscKeydown(evt) {
 }
 
 function hideFullsize() {
-  fullsize.classList.add('hidden');
+  bigPicture.classList.add('hidden');
   document.body.classList.remove('modal-open');
   document.removeEventListener('keydown', onEscKeydown);
 }
 
 function showFullsize(picture) {
   fullsizeImage.src = picture.url;
+  fullsizeImage.alt = picture.description;
   fullsizeLikes.textContent = picture.likes;
   fullsizeCommentsTotal.textContent = picture.comments.length;
   fullsizeCaption.textContent = picture.description;
@@ -73,7 +74,7 @@ function showFullsize(picture) {
   visibleCount = COMMENTS_STEP;
   fillComments();
 
-  fullsize.classList.remove('hidden');
+  bigPicture.classList.remove('hidden');
   document.body.classList.add('modal-open');
   document.addEventListener('keydown', onEscKeydown);
 }

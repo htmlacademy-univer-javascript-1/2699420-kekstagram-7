@@ -26,7 +26,7 @@ function splitHashtags(value) {
 
 function checkHashtags(value) {
   const hashtags = splitHashtags(value);
-  const seen = [];
+  const uniqueHashtags = [];
 
   hashtagsError = '';
 
@@ -42,11 +42,11 @@ function checkHashtags(value) {
     }
 
     const lowerHashtag = hashtag.toLowerCase();
-    if (seen.includes(lowerHashtag)) {
+    if (uniqueHashtags.includes(lowerHashtag)) {
       hashtagsError = `Хэш-тег ${hashtag} уже есть в списке`;
       return false;
     }
-    seen.push(lowerHashtag);
+    uniqueHashtags.push(lowerHashtag);
   }
 
   return true;
